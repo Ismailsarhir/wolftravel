@@ -109,7 +109,7 @@ get_template_part('template-parts/prefooter');
 			<div>
 				<ul>
 					<li>
-						IMMEUBLE 6 SHEMS AL MADINA, MAGASIN N° 7 TRANCH T3, Pachalik de Marrakech, 40000, MA
+						IMMEUBLE 6 SHEMS AL MADINA, MAGASIN N° 7 TRANCH T3, Pachalik de Marrakech, 40000, MAROC
 					</li>
 				</ul>
 			</div>

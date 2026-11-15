@@ -1,0 +1,27 @@
+{
+  "DEPLOYPATH": "/home/wolftrav/public_html/wp-content/themes/wolftravel",
+  "task": [
+    "assets",
+    "inc",
+    "template-parts",
+    "404.php",
+    "archive-circuits.php",
+    "archive-tours.php",
+    "archive-transferts.php",
+    "archive.php",
+    "category.php",
+    "footer.php",
+    "functions.php",
+    "header.php",
+    "index.php",
+    "page-contact.php",
+    "page.php",
+    "search.php",
+    "single-circuits.php",
+    "single-tours.php",
+    "single-transferts.php",
+    "single.php",
+    "style.css",
+    "taxonomy-tour_location.php"
+  ]
+}

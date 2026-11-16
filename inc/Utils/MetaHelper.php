@@ -264,32 +264,32 @@ class MetaHelper {
 	 * @return string Prix formaté
 	 */
 	/**
-	 * Formate un prix en USD (sans décimales si entier)
+	 * Formate un prix en EUR (sans décimales si entier)
 	 * 
 	 * @param mixed $price Prix à formater
-	 * @return string Prix formaté avec USD
+	 * @return string Prix formaté avec EUR
 	 */
 	public static function format_price( $price ): string {
-		// Alias de format_price_usd pour éviter la duplication
-		return self::format_price_usd( $price );
+		// Alias de format_price_eur pour éviter la duplication
+		return self::format_price_eur( $price );
 	}
 	
 	/**
-	 * Formate un prix en USD pour les tours (sans décimales si entier)
+	 * Formate un prix en EUR pour les tours (sans décimales si entier)
 	 * 
 	 * @param mixed $price Prix à formater
-	 * @return string Prix formaté avec USD
+	 * @return string Prix formaté avec EUR
 	 */
-	public static function format_price_usd( $price ): string {
+	public static function format_price_eur( $price ): string {
 		if ( empty( $price ) ) {
 			return '';
 		}
 		$float_price = (float) $price;
 		// Si c'est un nombre entier, pas de décimales
 		if ( $float_price == floor( $float_price ) ) {
-			return \number_format( $float_price, 0, '.', ' ' ) . ' USD';
+			return \number_format( $float_price, 0, '.', ' ' ) . ' EUR';
 		}
-		return \number_format( $float_price, 2, '.', ' ' ) . ' USD';
+		return \number_format( $float_price, 2, '.', ' ' ) . ' EUR';
 	}
 	
 	/**

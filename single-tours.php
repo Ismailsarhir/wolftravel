@@ -55,7 +55,7 @@ if (! empty($price_tiers) && is_array($price_tiers)) {
 		$min_price = min(array_map('floatval', $prices));
 	}
 }
-$price_formatted = ! empty($min_price) ? \TM\Utils\MetaHelper::format_price_usd($min_price) : '';
+$price_formatted = ! empty($min_price) ? \TM\Utils\MetaHelper::format_price_eur($min_price) : '';
 
 // Villes visitées : utilise la localisation
 $country_visited = $location;

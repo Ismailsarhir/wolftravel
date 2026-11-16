@@ -516,7 +516,7 @@ abstract class MetaBox {
 						>
 					</div>
 					<div style="flex: 1;">
-						<label><?php \esc_html_e( 'Price (USD/person)', 'transfertmarrakech' ); ?></label>
+						<label><?php \esc_html_e( 'Price (EUR/person)', 'transfertmarrakech' ); ?></label>
 						<input 
 							type="text" 
 							name="<?php echo \esc_attr( $name ); ?>[<?php echo \esc_attr( $index ); ?>][price]" 

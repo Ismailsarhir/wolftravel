@@ -63,7 +63,7 @@ if (!empty($price_tiers) && is_array($price_tiers)) {
 
 	if (!empty($prices)) {
 		$min_price = min($prices);
-		$price_formatted = \TM\Utils\MetaHelper::format_price_usd($min_price);
+		$price_formatted = \TM\Utils\MetaHelper::format_price_eur($min_price);
 	}
 }
 

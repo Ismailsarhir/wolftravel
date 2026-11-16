@@ -188,7 +188,7 @@ class CircuitsList {
 			'thumbnail'       => $thumbnail_url,
 			'duration'        => $duration_formatted,
 			'price'           => $min_price,
-			'price_formatted' => $min_price ? ( is_numeric( $min_price ) ? MetaHelper::format_price_usd( $min_price ) : $min_price ) : '',
+			'price_formatted' => $min_price ? ( is_numeric( $min_price ) ? MetaHelper::format_price_eur( $min_price ) : $min_price ) : '',
 			'location'        => $circuit_meta[ Constants::META_CIRCUIT_LOCATION ] ?? '',
 			'language_labels' => $language_labels,
 			'tag_labels'      => $tag_labels,

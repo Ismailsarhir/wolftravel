@@ -59,7 +59,7 @@ class TransferMeta extends MetaBox {
 		$this->select_field( Constants::META_TRANSFER_TYPE, __( 'Transfer Type', 'transfertmarrakech' ), $type_options, $transfer_type );
 		
 		// Prix
-		$this->text_field( Constants::META_TRANSFER_PRICE, __( 'Price (MAD)', 'transfertmarrakech' ), $price, '0.00' );
+		$this->text_field( Constants::META_TRANSFER_PRICE, __( 'Price (EUR)', 'transfertmarrakech' ), $price, '0.00' );
 		
 		// Point de prise en charge
 		$this->text_field( Constants::META_TRANSFER_PICKUP, __( 'Pickup Point', 'transfertmarrakech' ), $pickup );

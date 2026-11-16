@@ -32,7 +32,7 @@ $tour_type_labels = \TM\Core\Constants::get_tour_type_labels();
 	</h2>
 	
 	<div class="prices__subtitle">
-		<?php esc_html_e( 'Price per person (USD)', 'transfertmarrakech' ); ?>
+		<?php esc_html_e( 'Price per person (EUR)', 'transfertmarrakech' ); ?>
 	</div>
 	
 	<div class="table-wrapper">
@@ -94,7 +94,7 @@ $tour_type_labels = \TM\Core\Constants::get_tour_type_labels();
 					
 					// Format du prix - support pour valeurs numériques et chaînes de caractères
 					if ( is_numeric( $price ) ) {
-						$price_formatted = number_format( floatval( $price ), 2, '.', ' ' ) . ' USD';
+						$price_formatted = number_format( floatval( $price ), 2, '.', ' ' ) . ' EUR';
 					} else {
 						// Si c'est une chaîne (ex: "Ask walid"), on l'affiche telle quelle
 						$price_formatted = esc_html( $price );

@@ -23,7 +23,6 @@ $title           = $circuit_data['title'] ?? '';
 $permalink       = $circuit_data['permalink'] ?? '';
 $thumbnail       = $circuit_data['thumbnail'] ?? '';
 $duration        = $circuit_data['duration'] ?? '';
-$price_formatted = $circuit_data['price_formatted'] ?? '';
 $location        = $circuit_data['location'] ?? '';
 $language_labels = $circuit_data['language_labels'] ?? [];
 $tag_labels      = $circuit_data['tag_labels'] ?? [];
@@ -36,8 +35,8 @@ if ( empty( $title ) || empty( $permalink ) || empty( $thumbnail ) ) {
 
 ?>
 
-<a class="circuit-card" href="<?php echo \esc_url( $permalink ); ?>">
-	<div class="circuit-card__img-wrapper">
+<article class="circuit-card">
+	<a class="circuit-card__img-wrapper" href="<?php echo \esc_url( $permalink ); ?>" tabindex="-1" aria-hidden="true">
 		<div class="parallax">
 			<img 
 				class="circuit-card__img"
@@ -51,10 +50,10 @@ if ( empty( $title ) || empty( $permalink ) || empty( $thumbnail ) ) {
 		<?php if ( ! empty( $location ) ) : ?>
 			<div class="tag"><?php echo \esc_html( $location ); ?></div>
 		<?php endif; ?>
-	</div>
+	</a>
 	<div class="circuit-card__infos">
 		<h5 class="circuit-card__infos-title">
-			<?php echo \esc_html( $title ); ?>
+			<a class="catalog-card__title-link" href="<?php echo \esc_url( $permalink ); ?>"><?php echo \esc_html( $title ); ?></a>
 		</h5>
 		<?php if ( ! empty( $tag_labels ) && is_array( $tag_labels ) ) : ?>
 			<div class="circuit-card__infos-tags">
@@ -85,13 +84,10 @@ if ( empty( $title ) || empty( $permalink ) || empty( $thumbnail ) ) {
 					<?php endif; ?>
 				</ul>
 			<?php endif; ?>
-			<?php if ( ! empty( $price_formatted ) ) : ?>
-				<div>
-					<?php \esc_html_e( 'From:', 'transfertmarrakech' ); ?>
-					<strong><?php echo \esc_html( $price_formatted ); ?></strong>
-				</div>
-			<?php endif; ?>
+			<a class="quote-button" href="<?php echo \esc_url( \TM\Core\QuoteRequest::url( $circuit_id ) ); ?>">
+				<?php \esc_html_e( 'Request a quote', 'transfertmarrakech' ); ?>
+			</a>
 		</div>
 	</div>
-</a>
+</article>
 

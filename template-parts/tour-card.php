@@ -23,7 +23,6 @@ $title           = $tour_data['title'] ?? '';
 $permalink       = $tour_data['permalink'] ?? '';
 $thumbnail       = $tour_data['thumbnail'] ?? '';
 $duration        = $tour_data['duration'] ?? '';
-$price_formatted = $tour_data['price_formatted'] ?? '';
 $location        = $tour_data['location'] ?? '';
 $tag_labels      = $tour_data['tag_labels'] ?? [];
 $language_labels = $tour_data['language_labels'] ?? [];
@@ -36,8 +35,8 @@ if ( empty( $title ) || empty( $permalink ) || empty( $thumbnail ) ) {
 
 ?>
 
-<a class="tour-card" href="<?php echo \esc_url( $permalink ); ?>">
-	<div class="tour-card__img-wrapper">
+<article class="tour-card">
+	<a class="tour-card__img-wrapper" href="<?php echo \esc_url( $permalink ); ?>" tabindex="-1" aria-hidden="true">
 		<div class="parallax">
 			<img 
 				class="tour-card__img"
@@ -51,10 +50,10 @@ if ( empty( $title ) || empty( $permalink ) || empty( $thumbnail ) ) {
 		<?php if ( ! empty( $location ) ) : ?>
 			<div class="tag"><?php echo \esc_html( $location ); ?></div>
 		<?php endif; ?>
-	</div>
+	</a>
 	<div class="tour-card__infos">
 		<h5 class="tour-card__infos-title">
-			<?php echo \esc_html( $title ); ?>
+			<a class="catalog-card__title-link" href="<?php echo \esc_url( $permalink ); ?>"><?php echo \esc_html( $title ); ?></a>
 		</h5>
 		<?php if ( ! empty( $tag_labels ) && is_array( $tag_labels ) ) : ?>
 			<div class="tour-card__infos-tags">
@@ -85,12 +84,9 @@ if ( empty( $title ) || empty( $permalink ) || empty( $thumbnail ) ) {
 					<?php endif; ?>
 				</ul>
 			<?php endif; ?>
-			<?php if ( ! empty( $price_formatted ) ) : ?>
-				<div>
-					<?php \esc_html_e( 'From:', 'transfertmarrakech' ); ?>
-					<strong><?php echo \esc_html( $price_formatted ); ?></strong>
-				</div>
-			<?php endif; ?>
+			<a class="quote-button" href="<?php echo \esc_url( \TM\Core\QuoteRequest::url( $tour_id ) ); ?>">
+				<?php \esc_html_e( 'Request a quote', 'transfertmarrakech' ); ?>
+			</a>
 		</div>
 	</div>
-</a>
+</article>

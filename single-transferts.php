@@ -30,8 +30,6 @@ $transfer_meta = \TM\Utils\MetaHelper::get_transfer_meta($transfer_id);
 $title = \TM\Utils\MetaHelper::get_post_title($transfer);
 $content = \apply_filters('the_content', $transfer->post_content);
 $thumbnail_id = \get_post_thumbnail_id($transfer_id);
-$price = $transfer_meta[\TM\Core\Constants::META_TRANSFER_PRICE] ?? '';
-$price_formatted = \TM\Utils\MetaHelper::format_price($price);
 $pickup = $transfer_meta[\TM\Core\Constants::META_TRANSFER_PICKUP] ?? '';
 $dropoff = $transfer_meta[\TM\Core\Constants::META_TRANSFER_DROPOFF] ?? '';
 $duration_estimate = $transfer_meta[\TM\Core\Constants::META_TRANSFER_DURATION_ESTIMATE] ?? '';
@@ -88,7 +86,6 @@ $renderer->render('product-header', [
 	'title'           => $title,
 	'thumbnail_id'    => $thumbnail_id,
 	'card_info_items' => $card_info_items,
-	'price_formatted' => $price_formatted,
 	'post_id'         => $transfer_id,
 ]);
 
@@ -169,6 +166,7 @@ if (! empty($destination_name)) {
 		'whatsapp_url'  => $whatsapp_url,
 		'whatsapp_label' => esc_html__('Contact an agency', 'transfertmarrakech'),
 	]);
+	$renderer->render('price-table', [ 'post_id' => $transfer_id ]);
 	?>
 </main>
 

@@ -8,7 +8,6 @@
  * @var string $title Titre du produit
  * @var int    $thumbnail_id ID de l'image mise en avant
  * @var array  $card_info_items Items à afficher dans la carte (format: ['label' => string, 'value' => string])
- * @var string $price_formatted Prix formaté (optionnel)
  * @var int    $post_id ID du post (optionnel, pour détecter le type automatiquement)
  */
 
@@ -18,8 +17,7 @@ if ( ! isset( $title ) || empty( $title ) ) {
 
 $thumbnail_id = $thumbnail_id ?? 0;
 $card_info_items = $card_info_items ?? [];
-$price_formatted = $price_formatted ?? '';
-$post_id = $post_id ?? 0;
+$post_id = $post_id ?? get_the_ID();
 
 // Détecte automatiquement le type de produit depuis le post type
 $post_type = $post_id > 0 ? \get_post_type( $post_id ) : '';
@@ -49,7 +47,7 @@ $is_transfer = ( $post_type === \TM\Core\Constants::POST_TYPE_TRANSFER );
 					</div>
 				</div>
 
-				<?php if ( ! empty( $card_info_items ) || ! empty( $price_formatted ) ) : ?>
+				<?php if ( $post_id ) : ?>
 					<div class="product__card-infos">
 						<?php if ( ! empty( $card_info_items ) ) : ?>
 							<ul>
@@ -70,12 +68,9 @@ $is_transfer = ( $post_type === \TM\Core\Constants::POST_TYPE_TRANSFER );
 							</ul>
 						<?php endif; ?>
 
-						<?php if ( ! empty( $price_formatted ) ) : ?>
-							<div>
-								<?php esc_html_e( 'From:', 'transfertmarrakech' ); ?>
-								<strong><?php echo esc_html( $price_formatted ); ?></strong>
-							</div>
-						<?php endif; ?>
+						<a class="quote-button" href="<?php echo esc_url( \TM\Core\QuoteRequest::url( (int) $post_id ) ); ?>">
+							<?php esc_html_e( 'Request a quote', 'transfertmarrakech' ); ?>
+						</a>
 					</div>
 				<?php endif; ?>
 			</div>

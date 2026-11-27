@@ -24,12 +24,12 @@ if (! $page instanceof \WP_Post) {
 $title = \TM\Utils\MetaHelper::get_post_title($page);
 
 // Contact information
-$contact_email = 'contact@transfert-marrakech.com';
-$contact_address = 'Boulevard el Mansour Eddahbi - Marrakech, Morocco';
+$contact_email = 'contact@wolftravel.ma';
+$contact_address = 'IMMEUBLE 6 SHEMS AL MADINA, MAGASIN N° 7 TRANCH T3, Pachalik de Marrakech, 40000, MA';
 $opening_hours = sprintf(
 	'%s<br>%s',
-	esc_html__('Monday to Sunday', 'transfertmarrakech'),
-	esc_html__('24 Hours', 'transfertmarrakech')
+	esc_html__('Monday to Friday', 'transfertmarrakech'),
+	esc_html__('09:00–17:00', 'transfertmarrakech')
 );
 ?>
 
@@ -40,6 +40,10 @@ $opening_hours = sprintf(
 
 	<div class="contact__body">
 		<div class="contact__infos">
+			<div class="contact__info">
+				<h5 class="contact__info-title"><?php esc_html_e( 'Email', 'transfertmarrakech' ); ?></h5>
+				<p><a href="mailto:<?php echo esc_attr( $contact_email ); ?>"><?php echo esc_html( $contact_email ); ?></a></p>
+			</div>
 			<div class="contact__info">
 				<h5 class="contact__info-title">
 					<?php echo esc_html__('Address', 'transfertmarrakech'); ?>
@@ -54,88 +58,19 @@ $opening_hours = sprintf(
 			</div>
 		</div>
 
-		<div class="contact__form">
-			<form id="contact-form" class="contact-form" method="post" novalidate>
-				<?php wp_nonce_field('contact_form_submit', 'contact_form_nonce'); ?>
-				<input type="hidden" name="action" value="tm_contact_form_submit">
-
-				<div class="contact-form__field">
-					<h5 class="contact-form__heading"><?php echo esc_html__('Write to Us', 'transfertmarrakech'); ?></h5>
-				</div>
-
-				<div class="contact-form__row">
-					<div class="contact-form__field">
-						<label class="contact-form__label" for="contact-name">
-							<?php echo esc_html__('Full Name', 'transfertmarrakech'); ?>
-							<span class="contact-form__required" aria-hidden="true">*</span>
-						</label>
-						<input
-							type="text"
-							id="contact-name"
-							name="contact_name"
-							class="contact-form__input"
-							required
-							aria-required="true"
-							autocomplete="name">
-					</div>
-
-					<div class="contact-form__field">
-						<label class="contact-form__label" for="contact-email">
-							<?php echo esc_html__('Email', 'transfertmarrakech'); ?>
-							<span class="contact-form__required" aria-hidden="true">*</span>
-						</label>
-						<input
-							type="email"
-							id="contact-email"
-							name="contact_email"
-							class="contact-form__input"
-							required
-							aria-required="true"
-							autocomplete="email">
-					</div>
-				</div>
-
-				<div class="contact-form__row">
-					<div class="contact-form__field">
-						<label class="contact-form__label" for="contact-phone">
-							<?php echo esc_html__('Phone', 'transfertmarrakech'); ?>
-						</label>
-						<input
-							type="tel"
-							id="contact-phone"
-							name="contact_phone"
-							class="contact-form__input"
-							autocomplete="tel">
-					</div>
-				</div>
-
-				<div class="contact-form__row">
-					<div class="contact-form__field">
-						<label class="contact-form__label" for="contact-message">
-							<?php echo esc_html__('Message', 'transfertmarrakech'); ?>
-							<span class="contact-form__required" aria-hidden="true">*</span>
-						</label>
-						<textarea
-							id="contact-message"
-							name="contact_message"
-							class="contact-form__textarea"
-							required
-							aria-required="true"
-							rows="5"></textarea>
-					</div>
-				</div>
-
-				<div id="contact-form-message" class="contact-form__message" style="display: none;" role="alert" aria-live="polite"></div>
-				
-				<div class="contact-form__submit">
-					<button type="submit" class="cta primary" id="contact-submit-btn">
-						<span class="cta__inner" data-label="<?php echo esc_attr__('Submit', 'transfertmarrakech'); ?>">
-							<span class="cta__txt"><?php echo esc_html__('Submit', 'transfertmarrakech'); ?></span>
-						</span>
-					</button>
-				</div>
-
-			</form>
+		<div class="contact__form" id="contact-form">
+			<?php
+			$form_id = \TM\Core\ContactForm7::ensure_form();
+			if ( $form_id ) {
+				echo do_shortcode( '[contact-form-7 id="' . absint( $form_id ) . '" html_class="contact-form"]' );
+			} else {
+				?>
+				<p><?php esc_html_e( 'Please contact us by email:', 'transfertmarrakech' ); ?>
+					<a href="mailto:<?php echo esc_attr( $contact_email ); ?>"><?php echo esc_html( $contact_email ); ?></a>
+				</p>
+				<?php
+			}
+			?>
 		</div>
 	</div>
 </main>

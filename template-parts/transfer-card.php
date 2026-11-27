@@ -26,7 +26,6 @@ $type          = $transfer_data['type'] ?? '';
 $pickup        = $transfer_data['pickup'] ?? '';
 $dropoff       = $transfer_data['dropoff'] ?? '';
 $duration      = $transfer_data['duration'] ?? '';
-$price_formatted = $transfer_data['price_formatted'] ?? '';
 
 // Validation des données essentielles
 if ( empty( $title ) || empty( $permalink ) || empty( $thumbnail ) ) {
@@ -35,8 +34,8 @@ if ( empty( $title ) || empty( $permalink ) || empty( $thumbnail ) ) {
 
 ?>
 
-<a class="transfert-card varianteVedette" href="<?php echo \esc_url( $permalink ); ?>">
-	<div class="transfert-card__img">
+<article class="transfert-card varianteVedette">
+	<a class="transfert-card__img" href="<?php echo \esc_url( $permalink ); ?>" tabindex="-1" aria-hidden="true">
 		<div class="parallax">
 			<img 
 					src="<?php echo \esc_url( $thumbnail ); ?>" 
@@ -46,10 +45,10 @@ if ( empty( $title ) || empty( $permalink ) || empty( $thumbnail ) ) {
 					loading="lazy"
 				>
 		</div>
-	</div>
+	</a>
 	<div class="transfert-card__infos">
 		<h5 class="transfert-card__infos-title">
-			<?php echo \esc_html( $title ); ?>
+			<a class="catalog-card__title-link" href="<?php echo \esc_url( $permalink ); ?>"><?php echo \esc_html( $title ); ?></a>
 		</h5>
 		<div class="transfert-card__infos-table">
 			<?php if ( ! empty( $pickup ) || ! empty( $dropoff ) || ! empty( $duration ) ) : ?>
@@ -65,13 +64,10 @@ if ( empty( $title ) || empty( $permalink ) || empty( $thumbnail ) ) {
 					<?php endif; ?>
 				</ul>
 			<?php endif; ?>
-			<?php if ( ! empty( $price_formatted ) ) : ?>
-				<div>
-					<?php \esc_html_e( 'From:', 'transfertmarrakech' ); ?> 
-					<strong><?php echo \esc_html( $price_formatted ); ?></strong>
-				</div>
-			<?php endif; ?>
+			<a class="quote-button" href="<?php echo \esc_url( \TM\Core\QuoteRequest::url( $transfer_id ) ); ?>">
+				<?php \esc_html_e( 'Request a quote', 'transfertmarrakech' ); ?>
+			</a>
 		</div>
 	</div>
-</a>
+</article>
 

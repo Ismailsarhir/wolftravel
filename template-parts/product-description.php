@@ -57,25 +57,7 @@ if ( empty( $sections ) ) {
 						<?php endforeach; ?>
 					</ul>
 				<?php elseif ( $type === 'price_list' ) : ?>
-					<ul class="description__list description__price-list">
-						<?php
-						$items = is_array( $content ) ? $content : [ $content ];
-						foreach ( $items as $item ) :
-							if ( empty( $item ) || ! is_array( $item ) ) {
-								continue;
-							}
-							$label = $item['label'] ?? '';
-							$value = $item['value'] ?? '';
-							if ( empty( $label ) || empty( $value ) ) {
-								continue;
-							}
-							?>
-							<li>
-								<strong><?php echo esc_html( $label ); ?>:</strong>
-								<span><?php echo esc_html( $value ); ?></span>
-							</li>
-							<?php endforeach; ?>
-					</ul>
+					<a class="quote-button" href="<?php echo esc_url( \TM\Core\QuoteRequest::url( (int) get_the_ID() ) ); ?>"><?php esc_html_e( 'Request a quote', 'transfertmarrakech' ); ?></a>
 				<?php elseif ( $type === 'itinerary' ) : ?>
 					<?php
 					$itinerary_title = is_array( $content ) && isset( $content['title'] ) ? $content['title'] : '';

@@ -48,25 +48,6 @@ $what_to_bring = $circuit_meta[\TM\Core\Constants::META_CIRCUIT_WHAT_TO_BRING] ?
 $not_allowed = $circuit_meta[\TM\Core\Constants::META_CIRCUIT_NOT_ALLOWED] ?? '';
 $know_before_go = $circuit_meta[\TM\Core\Constants::META_CIRCUIT_KNOW_BEFORE_GO] ?? '';
 $cancellation = $circuit_meta[\TM\Core\Constants::META_CIRCUIT_CANCELLATION] ?? '';
-$price_tiers = $circuit_meta[\TM\Core\Constants::META_CIRCUIT_PRICE_TIERS] ?? [];
-
-// Calcule le prix minimum depuis les tiers pour l'affichage (optimized)
-$price_formatted = '';
-if (!empty($price_tiers) && is_array($price_tiers)) {
-	$prices = [];
-	foreach ($price_tiers as $tier) {
-		$price = $tier['price'] ?? '';
-		if (is_numeric($price)) {
-			$prices[] = (float) $price;
-		}
-	}
-
-	if (!empty($prices)) {
-		$min_price = min($prices);
-		$price_formatted = \TM\Utils\MetaHelper::format_price_eur($min_price);
-	}
-}
-
 // Récupère les données de destination pour le backlink
 $destination_data = \TM\Utils\MetaHelper::get_destination_backlink($circuit_id);
 $destination_link = $destination_data['link'];
@@ -129,7 +110,6 @@ $renderer->render('product-header', [
 	'title'           => $title,
 	'thumbnail_id'    => $thumbnail_id,
 	'card_info_items' => $card_info_items,
-	'price_formatted' => $price_formatted,
 	'post_id'         => $circuit_id,
 ]);
 
@@ -343,13 +323,10 @@ if (! empty($destination_name)) {
 		'whatsapp_label' => esc_html__('Contacter une agence', 'transfertmarrakech'),
 	]);
 
-	// Affiche les prix par nombre de personnes (tableau optimisé)
-	if (! empty($price_tiers) && is_array($price_tiers)) {
-		$renderer->render('price-table', [
-			'price_tiers' => $price_tiers,
-			'cancellation' => $cancellation ?? '',
-		]);
-	}
+	$renderer->render('price-table', [
+		'post_id' => $circuit_id,
+		'cancellation' => $cancellation ?? '',
+	]);
 	?>
 </main>
 

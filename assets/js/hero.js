@@ -51,7 +51,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const offStartX = startX - innerWidth * 1.3;
 
     const heroSplit = SplitText.create(".hero-header h1", { type: "lines", mask: "lines" });
-    gsap.set(heroSplit.lines, { y: "100%" });
+    // Hide the lines as well as moving them below their masks so accented
+    // letters and their shadows cannot peek through during the image intro.
+    gsap.set(heroSplit.lines, { yPercent: 110, autoAlpha: 0 });
 
     const centeredXValues = activeImages.map((img, i) => {
       const offset = i * (scaledW + gap) + scaledW / 2 - innerWidth / 2;
@@ -89,7 +91,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     tl.to(".hero-img", { scale: 1, x: 0, rotation: 0, borderRadius: 0, duration: 1.5, ease: "glide" }, "<")
-      .to(heroSplit.lines, { y: "0%", duration: 1, stagger: 0.1, ease: "power3.out" })
+      .to(".hero-content", { autoAlpha: 1, duration: 0.6, ease: "power2.out" })
+      .to(heroSplit.lines, {
+        yPercent: 0,
+        autoAlpha: 1,
+        duration: 1,
+        stagger: 0.1,
+        ease: "power3.out",
+        // Restore normal text flow after the reveal, including accents and
+        // italic overhangs that could otherwise be clipped by line masks.
+        onComplete: () => heroSplit.revert(),
+      }, "<")
       .to(".header", { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out", clearProps: "transform" }, "<0.3")
   });
 });

@@ -42,6 +42,69 @@
   &__form {
     padding: calc(2800svw / var(--w)) 0 calc(3300svw / var(--w)) 0;
 
+    .wpcf7-form-control-wrap {
+      display: block;
+    }
+
+    .contact-form__field p,
+    .contact-form__submit p {
+      margin: 0;
+    }
+
+    .contact-form__label + br {
+      display: none;
+    }
+
+    .wpcf7-not-valid {
+      border-color: var(--red);
+    }
+
+    .wpcf7-not-valid-tip {
+      margin-top: 0.5em;
+      font-size: 0.875em;
+      color: var(--red);
+    }
+
+    .wpcf7-submit {
+      max-width: 100%;
+      padding: 1.4666666667em;
+      @include typographic($font-ibmplexmono, max(13px, 1500svw / var(--w)), 400, var(--blue-grey-light), 2);
+      white-space: normal;
+      background: var(--blue-dark);
+      border: 0;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--blue-dark);
+        background: transparent;
+      }
+    }
+
+    .wpcf7-form-control:focus-visible {
+      outline: 2px solid var(--blue-dark);
+      outline-offset: 3px;
+    }
+
+    .wpcf7-form.submitting .wpcf7-submit {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .wpcf7 form .wpcf7-response-output {
+      margin: 1.5rem 0 0;
+      padding: 1em;
+      line-height: 1.5;
+      color: var(--dark-red);
+      background-color: var(--blue-grey);
+      border: 1px solid currentColor;
+      border-radius: var(--radius);
+    }
+
+    .wpcf7 form.sent .wpcf7-response-output {
+      color: var(--blue-dark);
+      background-color: var(--light-green);
+    }
+
     .contact-form {
       &__row {
         display: grid;

@@ -1,0 +1,80 @@
+.quote-button,
+.post-body__content .quote-button,
+.page .page__body .quote-button {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.8em 1.1em;
+  font-family: $font-ppneuemontreal-bold;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  color: var(--blue-grey-light);
+  background: var(--blue-dark);
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+
+  &:hover {
+    color: var(--blue-dark);
+    background: var(--blue-grey-light);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+.catalog-card__title-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.tour-card .tour-card__infos-table,
+.circuit-card .circuit-card__infos-table,
+.transfert-card .transfert-card__infos-table {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+
+  ul {
+    flex: 1 1 8rem;
+  }
+}
+
+.product .product__card-infos {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.quote-request {
+  margin: max(35px, 3500svw / var(--w)) var(--gutter);
+  padding: clamp(24px, 4vw, 60px);
+  background: var(--blue-grey-light);
+  border-radius: var(--radius);
+
+  &__title {
+    font-size: clamp(24px, 3vw, 42px);
+    line-height: 1.15;
+  }
+
+  p {
+    max-width: 50em;
+    line-height: 1.6;
+  }
+
+  &__cancellation {
+    margin-top: 1.5rem;
+  }
+}
+
+#contact-form {
+  scroll-margin-top: calc(var(--header-spacing) + 24px);
+}

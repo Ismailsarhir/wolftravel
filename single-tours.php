@@ -45,18 +45,6 @@ $itinerary_places = $tour_meta[\TM\Core\Constants::META_TOUR_ITINERARY] ?? [];
 $included = $tour_meta[\TM\Core\Constants::META_TOUR_INCLUDED] ?? '';
 $excluded = $tour_meta[\TM\Core\Constants::META_TOUR_EXCLUDED] ?? '';
 $cancellation = $tour_meta[\TM\Core\Constants::META_TOUR_CANCELLATION] ?? '';
-$price_tiers = $tour_meta[\TM\Core\Constants::META_TOUR_PRICE_TIERS] ?? [];
-
-// Calcule le prix minimum depuis les tiers pour l'affichage
-$min_price = '';
-if (! empty($price_tiers) && is_array($price_tiers)) {
-	$prices = array_filter(array_column($price_tiers, 'price'));
-	if (! empty($prices)) {
-		$min_price = min(array_map('floatval', $prices));
-	}
-}
-$price_formatted = ! empty($min_price) ? \TM\Utils\MetaHelper::format_price_eur($min_price) : '';
-
 // Villes visitées : utilise la localisation
 $country_visited = $location;
 
@@ -102,7 +90,6 @@ $renderer->render('product-header', [
 	'title'           => $title,
 	'thumbnail_id'    => $thumbnail_id,
 	'card_info_items' => $card_info_items,
-	'price_formatted' => $price_formatted,
 	'post_id'         => $tour_id,
 ]);
 
@@ -199,13 +186,10 @@ if (! empty($destination_name)) {
 		'whatsapp_label' => esc_html__('Contact an agency', 'transfertmarrakech'),
 	]);
 
-	// Affiche les prix par nombre de personnes (tableau optimisé)
-	if (! empty($price_tiers) && is_array($price_tiers)) {
-		$renderer->render('price-table', [
-			'price_tiers' => $price_tiers,
-			'cancellation' => $cancellation ?? '',
-		]);
-	}
+	$renderer->render('price-table', [
+		'post_id' => $tour_id,
+		'cancellation' => $cancellation ?? '',
+	]);
 	?>
 </main>
 

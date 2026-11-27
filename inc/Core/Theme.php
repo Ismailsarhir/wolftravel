@@ -727,8 +727,8 @@ class Theme {
 	 * @return void
 	 */
 	private function init_contact_form(): void {
-		$contact_form = ContactFormHandler::get_instance();
-		$contact_form->register();
+		QuoteRequest::register();
+		ContactForm7::register();
 	}
 	
 	/**

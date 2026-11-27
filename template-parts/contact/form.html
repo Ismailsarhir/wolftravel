@@ -1,0 +1,28 @@
+<div class="contact-form__field">
+  <h5 class="contact-form__heading">Écrivez-nous</h5>
+</div>
+<div class="contact-form__row">
+  <div class="contact-form__field">
+    <label class="contact-form__label" for="contact-name">Nom complet <span class="contact-form__required" aria-hidden="true">*</span></label>
+    [text* your-name id:contact-name class:contact-form__input autocomplete:name maxlength:150]
+  </div>
+  <div class="contact-form__field">
+    <label class="contact-form__label" for="contact-email">Adresse e-mail <span class="contact-form__required" aria-hidden="true">*</span></label>
+    [email* your-email id:contact-email class:contact-form__input autocomplete:email maxlength:254]
+  </div>
+</div>
+<div class="contact-form__row">
+  <div class="contact-form__field">
+    <label class="contact-form__label" for="contact-phone">Téléphone</label>
+    [tel your-phone id:contact-phone class:contact-form__input autocomplete:tel maxlength:40]
+  </div>
+</div>
+<div class="contact-form__row">
+  <div class="contact-form__field">
+    <label class="contact-form__label" for="contact-message">Votre message <span class="contact-form__required" aria-hidden="true">*</span></label>
+    [textarea* your-message id:contact-message class:contact-form__textarea 40x5 maxlength:5000]
+  </div>
+</div>
+<div class="contact-form__submit">
+  [submit class:cta class:primary "Envoyer le message"]
+</div>

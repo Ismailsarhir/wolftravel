@@ -93,25 +93,6 @@ class Separated_Js_Injector {
 				'dependencies' => [ 'default_js' ],
 				'dequeues' => [],
 			],
-			'contact' => [
-				'condition' => function() {
-					return \is_page( 'contact' );
-				},
-				'file_name' => 'components/contact-form',
-				'dependencies' => [ 'default_js' ],
-				'dequeues' => [],
-				'localize' => function() {
-					return [
-						'object_name' => 'tmContactForm',
-						'data' => [
-							'ajaxUrl' => \admin_url( 'admin-ajax.php' ),
-							'submitText' => \__( 'Submit', 'transfertmarrakech' ),
-							'sendingText' => \__( 'Sending...', 'transfertmarrakech' ),
-							'errorText' => \__( 'An error occurred. Please try again later.', 'transfertmarrakech' ),
-						],
-					];
-				},
-			],
 			'single-post' => [
 				'condition' => function() {
 					return \is_singular( 'post' );
